@@ -88,7 +88,7 @@ $('#m').onclick=function(e){if(e.target.id=='m')cl()};
 function tg(t){var e=document.createElement('div');e.className='tg';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1800)}
 function vid(){mo('<div class="mh"><b>فيديوهات الشرح</b><button onclick="cl()">'+ic('x')+'</button></div><div class="g"><div class="tile" style="padding:22px">1. كيف تصمم ورقة</div><div class="tile" style="padding:22px">2. كيف تصوّر الأوراق</div><div class="tile" style="padding:22px">3. كيف تستلم الدرجات</div></div><p class="mut">هذه عناوين الشروحات؛ روابط الفيديو تُضاف من لوحة المشرف.</p>')}
 function login(){em(0)}
-function land(){return '<div class="top"><div class="logo">CM</div><b style="font-size:20px">سيركل مارك</b><span class="sp"></span><button class="pill" style="background:var(--card);border:1px solid var(--ln)" onclick="login()">دخول</button></div><main><div class="hero"><span class="pill" style="display:inline-flex;background:var(--card);border:1px solid var(--ln)">نسخة الهاتف</span><h1>صحّح أوراق الامتحان <em>بكاميرا هاتفك</em></h1><p class="mut">صوّر ورقة الامتحان، والدرجة تطلع خلال ثوانٍ. بدون ماسح ضوئي وبدون حاسبة.</p><button class="btn gb" onclick="gl()">'+GG+' المتابعة عبر Google</button><button class="btn o" onclick="em(1)">التسجيل بالبريد الإلكتروني</button><button class="btn s" onclick="vid()">فيديو تعريفي عن النظام</button><button class="btn s" onclick="vid()">شوف فيديوهات الشرح</button><p class="mut">عندك حساب؟ <a href="#" onclick="em(0);return false" style="color:var(--pd);font-weight:800">ادخل من هنا</a></p></div>'
+function land(){return '<div class="top"><div class="logo">CM</div><b style="font-size:20px">سيركل مارك</b><span class="sp"></span><button class="pill" style="background:var(--card);border:1px solid var(--ln)" onclick="login()">دخول</button></div><main><div class="hero"><span class="pill" style="display:inline-flex;background:var(--card);border:1px solid var(--ln)">نسخة الهاتف</span><h1>صحّح أوراق الامتحان <em>بكاميرا هاتفك</em></h1><p class="mut">صوّر ورقة الامتحان، والدرجة تطلع خلال ثوانٍ. بدون ماسح ضوئي وبدون حاسبة.</p><button class="btn gb" onclick="gl()">'+GG+' المتابعة عبر Google</button><button class="btn o" onclick="em(1)">التسجيل بالبريد الإلكتروني</button><button class="btn s" onclick="gst()">الدخول كضيف (بدون حساب)</button><button class="btn s" onclick="vid()">فيديو تعريفي عن النظام</button><button class="btn s" onclick="vid()">شوف فيديوهات الشرح</button><p class="mut">عندك حساب؟ <a href="#" onclick="em(0);return false" style="color:var(--pd);font-weight:800">ادخل من هنا</a></p></div>'
 +'<div class="card"><div class="ft"><span style="background:#e3f6ea;color:var(--ok)">'+ic('gift')+'</span><b>أول 30 ورقة مجاناً بعد التسجيل</b></div><div class="ft"><span style="background:var(--soft);color:var(--pd)">'+ic('lock')+'</span><b>بدقة تصحيح معتمدة من أكثر من ثلاثين جامعة عراقية</b></div></div>'
 +'<div class="ph"><b>تصوير الأوراق</b><div class="cam" style="aspect-ratio:1;margin:8px 0">امتحان الفيزياء</div><h2 style="margin:0">35 <small class="mut">من 40</small></h2><small>صحيحة 35 · خاطئة 4 · فارغة 0</small></div>'
 +'<div class="dark"><div class="ft"><span>'+ic('clock')+'</span><div><b style="font-size:20px">الدرجة خلال ثوانٍ</b><br><span class="mut">تصوّر الورقة وتطلع درجتها بوقتها.</span></div></div><div class="ft"><span>'+ic('cam')+'</span><div><b style="font-size:20px">بس هاتفك</b><br><span class="mut">لا ماسح ضوئي ولا حاسبة.</span></div></div><div class="ft"><span>'+ic('doc')+'</span><div><b style="font-size:20px">Excel و PDF</b><br><span class="mut">كشف الدرجات بأسماء طلابك، والأوراق المصححة بدرجاتها.</span></div></div></div>'
@@ -137,7 +137,7 @@ if(S.th)document.documentElement.setAttribute('data-theme','dark');
 var SBU='https://xlbgcvoldlmvkjlnqjun.supabase.co',SBK='sb_publishable_rkM-lmkkQNwEyMMDDQ_law_2p8tGvWq',SB=null,U=null,ADM=false,BUSY=1,PT=0;
 try{SB=window.supabase.createClient(SBU,SBK)}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function cd(){var d={};for(var k in S)if(k!='bal'&&k!='u')d[k]=S[k];return d}
+function cd(){var d={};for(var k in S)if(k!='bal'&&k!='u'&&k!='g')d[k]=S[k];return d}
 function push(){if(!SB||!U)return;clearTimeout(PT);PT=setTimeout(function(){SB.from('mcq_user_data').update({data:cd(),updated_at:new Date().toISOString()}).eq('user_id',U.id).then(function(r){if(r.error)console.warn(r.error.message)})},800)}
 function rr(){var y=window.scrollY;R();window.scrollTo(0,y)}
 async function pull(){
@@ -155,16 +155,17 @@ async function pull(){
  BUSY=0;V='home';X={};R();
 }
 async function boot(){
- if(!SB){BUSY=0;S.u=0;R();return}
- try{var s=await SB.auth.getSession();if(s.data.session){U=s.data.session.user;await pull()}else{S.u=0;BUSY=0;R()}}catch(e){S.u=0;BUSY=0;R()}
+ if(!SB){BUSY=0;if(!S.g)S.u=0;R();return}
+ try{var s=await SB.auth.getSession();if(s.data.session){U=s.data.session.user;await pull()}else{if(!S.g)S.u=0;BUSY=0;R()}}catch(e){if(!S.g)S.u=0;BUSY=0;R()}
  SB.auth.onAuthStateChange(function(ev,ss){setTimeout(function(){
   if(ev=='SIGNED_IN'&&ss&&!U){U=ss.user;BUSY=1;R();pull()}
   if(ev=='SIGNED_OUT'){U=null;ADM=false}
  },0)});
 }
+function gst(){S.u=1;S.g=1;try{localStorage.setItem('cm',JSON.stringify(S))}catch(e){}V='home';X={};R();tg('دخلت كضيف: بياناتك تُحفظ على هذا الجهاز فقط')}
 function gl(){if(!SB){tg('الخدمة غير متاحة');return}SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r.error)tg('تعذّر الدخول عبر Google')})}
 function ae(m){m=m||'';if(m.indexOf('Invalid login')>-1)return 'البريد أو كلمة المرور غير صحيحة';if(m.indexOf('already')>-1)return 'الحساب موجود، سجّل الدخول';if(m.indexOf('Email not confirmed')>-1)return 'فعّل بريدك أولاً من الرسالة';if(m.indexOf('rate')>-1)return 'محاولات كثيرة، انتظر قليلاً';return 'تعذّر تنفيذ الطلب'}
-function em(sg){mo('<div class="mh"><b>'+(sg?'إنشاء حساب':'تسجيل الدخول')+'</b><button onclick="cl()">'+ic('x')+'</button></div><button class="btn gb" onclick="cl();gl()">'+GG+' المتابعة عبر Google</button><label>البريد الإلكتروني</label><input type="email" id="le" autocomplete="email" dir="ltr"><label>كلمة المرور (6 أحرف على الأقل)</label><input type="password" id="lp" autocomplete="'+(sg?'new-password':'current-password')+'" dir="ltr"><button class="btn" onclick="au('+sg+')">'+(sg?'إنشاء حساب':'دخول')+'</button><button class="btn s" onclick="em('+(sg?0:1)+')">'+(sg?'عندي حساب':'حساب جديد')+'</button>')}
+function em(sg){mo('<div class="mh"><b>'+(sg?'إنشاء حساب':'تسجيل الدخول')+'</b><button onclick="cl()">'+ic('x')+'</button></div><button class="btn gb" onclick="cl();gl()">'+GG+' المتابعة عبر Google</button><label>البريد الإلكتروني</label><input type="email" id="le" autocomplete="email" dir="ltr"><label>كلمة المرور (6 أحرف على الأقل)</label><input type="password" id="lp" autocomplete="'+(sg?'new-password':'current-password')+'" dir="ltr"><button class="btn" onclick="au('+sg+')">'+(sg?'إنشاء حساب':'دخول')+'</button><button class="btn s" onclick="em('+(sg?0:1)+')">'+(sg?'عندي حساب':'حساب جديد')+'</button><button class="btn o" onclick="cl();gst()">الدخول كضيف</button>')}
 async function au(sg){
  var e=$('#le').value.trim(),p=$('#lp').value;
  if(!e||p.length<6){tg('اكتب البريد وكلمة مرور 6 أحرف على الأقل');return}
@@ -175,7 +176,7 @@ async function au(sg){
  cl();U=r.data.session.user;BUSY=1;R();pull();
 }
 var GG='<svg width="20" height="20" viewBox="0 0 48 48" style="flex:none"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-function acct(){mo('<div class="mh"><b>حسابي</b><button onclick="cl()">'+ic('x')+'</button></div><div class="card"><b dir="ltr">'+esc(U?U.email:'')+'</b>'+(ADM?'<div class="mut">مشرف</div>':'')+'</div>'+(ADM?'<button class="btn" onclick="cl();go(\'admin\')">لوحة التحكم</button>':'')+'<button class="btn s" onclick="tm();cl()">'+(S.th?'الوضع الفاتح':'الوضع الداكن')+'</button><button class="btn r" onclick="out()">تسجيل الخروج</button>')}
+function acct(){mo('<div class="mh"><b>حسابي</b><button onclick="cl()">'+ic('x')+'</button></div><div class="card"><b dir="ltr">'+esc(U?U.email:'ضيف (بيانات هذا الجهاز فقط)')+'</b>'+(U?'':'<button class="btn sm" onclick="out()">سجّل لحفظ بياناتك على حساب</button>')+(ADM?'<div class="mut">مشرف</div>':'')+'</div>'+(ADM?'<button class="btn" onclick="cl();go(\'admin\')">لوحة التحكم</button>':'')+'<button class="btn s" onclick="tm();cl()">'+(S.th?'الوضع الفاتح':'الوضع الداكن')+'</button><button class="btn r" onclick="out()">تسجيل الخروج</button>')}
 async function out(){cl();try{await SB.auth.signOut()}catch(e){}U=null;ADM=false;S={u:0,bal:30,sheets:[],exams:[],depts:[],th:S.th};try{localStorage.removeItem('cm')}catch(e){}V='land';X={};R()}
 function consume(cb){if(!SB||!U){S.bal--;cb();return}SB.rpc('mcq_consume',{n:1}).then(function(r){if(r.error){tg('رصيدك انتهى');return}S.bal=r.data;cb()})}
 /* ---- تحريك عناصر ورقة التصميم ---- */
