@@ -154,9 +154,12 @@ async function pull(){
  document.documentElement.setAttribute('data-theme',S.th?'dark':'light');
  BUSY=0;V='home';X={};R();
 }
+function tmo(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error('timeout'))},ms)})])}
 async function boot(){
  if(!SB){BUSY=0;if(!S.g)S.u=0;R();return}
- try{var s=await SB.auth.getSession();if(s.data.session){U=s.data.session.user;await pull()}else{if(!S.g)S.u=0;BUSY=0;R()}}catch(e){if(!S.g)S.u=0;BUSY=0;R()}
+ /* مهلة أمان: إذا تعلّق الاتصال لا تبقى الصفحة على "جارٍ التحميل" */
+ setTimeout(function(){if(BUSY){BUSY=0;if(!U&&!S.g)S.u=0;if(U)S.u=1;V=U?'home':'land';R();try{tg('الاتصال بطيء، تم التحميل بدون مزامنة')}catch(e){}}},8000);
+ try{var s=await tmo(SB.auth.getSession(),6000);if(s.data.session){U=s.data.session.user;await tmo(pull(),7000)}else{if(!S.g)S.u=0;BUSY=0;R()}}catch(e){if(U){S.u=1;V='home'}else if(!S.g)S.u=0;BUSY=0;R()}
  SB.auth.onAuthStateChange(function(ev,ss){setTimeout(function(){
   if(ev=='SIGNED_IN'&&ss&&!U){U=ss.user;BUSY=1;R();pull()}
   if(ev=='SIGNED_OUT'){U=null;ADM=false}
